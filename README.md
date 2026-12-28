@@ -8,7 +8,7 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 ![The clock with three cities, the turntable, the weather and the calendar](preview.png)
 
-**[Download](#download)** · [Features](#features) · [Settings](#settings) · [Using it](#using-it) · [Google Calendar](#connect-google-calendar-optional) · [Your data](#your-data) · [For developers](#for-developers)
+**[Download](#download)** · [Features](#features) · [Settings](#settings) · [Using it](#using-it) · [Google Calendar](#connect-google-calendar-optional) · [Help](#if-something-doesnt-work) · [Your data](#your-data) · [For developers](#for-developers)
 
 ## Download
 
@@ -163,6 +163,23 @@ The app needs your **own** Google OAuth client. None is included in this repo.
 6. Click **Connect Google Calendar** in the widget.
 
 To stay signed in for more than 7 days, publish the app from the **Audience** page. This needs a home page and a privacy policy on the **Branding** page. Don't upload a logo, because that triggers Google's verification review.
+
+## If something doesn't work
+
+| What you see | What to do |
+|---|---|
+| **"Windows protected your PC"** when installing | The app isn't code-signed. Click **More info → Run anyway** |
+| No widgets on the desktop | They sit behind your windows: press **Win+D**. Still nothing? Check tray → **Show widgets** |
+| A widget won't move or resize | The widgets are locked. Press **Ctrl+Alt+L** |
+| **Ctrl+Alt+L** does nothing | Another app may already use that shortcut. Use tray → **Lock widgets** |
+| Now playing stays empty | That app doesn't report media to Windows. Spotify and Chrome do |
+| The arc can't be dragged | The app playing doesn't let Windows change the position |
+| No lyrics for a song | LRCLIB doesn't have every song, and only songs playing on Spotify are looked up |
+| The weather is for the wrong town | Click the city name, type it again and pick yours from the list |
+| Colours didn't follow a new wallpaper | Give it half a minute. A plain colour instead of a picture keeps the last theme |
+| Google asks you to sign in again every week | Your Google project is still in testing. See the end of [Connect Google Calendar](#connect-google-calendar-optional) |
+
+Something else? [Open an issue](https://github.com/sevensixteeeen/desk-widgets/issues) and say which version you have (it's at the bottom of the settings window).
 
 ## Your data
 
