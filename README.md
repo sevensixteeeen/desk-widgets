@@ -53,6 +53,10 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 ![Now playing as a turntable with a lyrics line, and as a compact card with a progress bar](screenshots/nowplaying.jpg)
 
+**More room, more to see.** The same weather card at its normal size and stretched: the bigger one adds the days ahead and more hours.
+
+![The weather card at its normal size with six hours, and stretched with four days and eight hours](screenshots/weather.jpg)
+
 **A simple calendar.** Just this month's dates, on a dark and a light wallpaper, with today in red or in the wallpaper's colour.
 
 ![The simple calendar four times: dark and light, with today in red and in the wallpaper's colour](screenshots/calendar.jpg)
