@@ -189,7 +189,16 @@ Something else? [Open an issue](https://github.com/sevensixteeeen/desk-widgets/i
 
 ## Your data
 
-Everything stays on your PC. The Google client file and sign-in token live in `%APPDATA%\com.deskwidgets.app\` and are never part of this repo. Calendar events go straight between your PC and Google. The weather widget sends only the city name you type to Open-Meteo. With lyrics turned on, the title, artist, album and length of the song playing on Spotify go to LRCLIB to find its words.
+There's no account, no tracking and no server of ours. Your settings, Google sign-in and saved lyrics stay on your PC, in `%APPDATA%\com.deskwidgets.app\` and `%LOCALAPPDATA%\com.deskwidgets.app\`. The wallpaper is only read on your PC, to pick the colours.
+
+These are the only things that go out:
+
+| Goes to | What | When |
+|---|---|---|
+| [Open-Meteo](https://open-meteo.com) | The city names you type, then those places' coordinates | For the weather, and for clocks you add |
+| [LRCLIB](https://lrclib.net) | The song's title, artist, album and length | Only for Spotify songs, with lyrics turned on |
+| Google Calendar | Your sign-in, and the events you read or add | Only if you connect it. It goes straight between your PC and Google |
+| GitHub | A request for the newest version | Once a day |
 
 ## For developers
 
