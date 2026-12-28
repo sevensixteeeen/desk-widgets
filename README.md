@@ -34,6 +34,14 @@ Everything before that is on the [releases page](https://github.com/sevensixteee
 
 ## Features
 
+| Widget | Shows | Needs |
+|---|---|---|
+| **Clock** | Your time, plus any cities you add | Nothing. Internet to add a city, and for the weather on its dial |
+| **Now playing** | The song or video that's playing, with controls | An app that reports media to Windows, like Spotify or Chrome |
+| **Lyrics** | The words of the song, line by line | Spotify and internet. Starts hidden |
+| **Weather** | Now, the next hours, and the days ahead in a taller card | Internet and your city |
+| **Calendar** | This month, or your events too | Nothing for the simple style; a Google setup for events |
+
 - **Clock:** a dial for your time and any cities or countries you add, light by day and dark by night, with how far ahead or behind each one is. The default 24-hour face shades each city's real night, from sunset to sunrise, and shows its weather by day (sun, cloud, rain...) and tonight's moon, in its real phase, at night. Five other faces to choose from in Settings.
 - **Now playing:** a turntable for whatever is playing in Spotify, YouTube in Chrome, or any app that reports media to Windows. The record spins while music plays, the album cover is its centre label, and the tonearm moves inward as the song goes on. Shows whether it's playing from Spotify or YouTube, and the full song name. Play/pause/skip, and click or drag the arc around the record to jump anywhere in the song (in apps that let Windows control playback position). No Spotify login needed. Can also show the lyrics line being sung for Spotify songs (Settings → Now playing).
 - **Lyrics:** the words of the song playing on Spotify, following along line by line, from [LRCLIB](https://lrclib.net) (free, no account). Scroll with the mouse wheel or touchpad (or drag the lines while the widgets are locked) to look back or ahead; it follows the song again a few seconds after you stop. Tap a line to play the song from there. Starts hidden: turn it on from the tray.
