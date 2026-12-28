@@ -84,8 +84,15 @@ Two styles, picked in Settings → Calendar.
 
 ![The simple calendar four times: dark and light, with today in red and in the wallpaper's colour](screenshots/calendar.jpg)
 
-- **Simple** (above): just this month's dates, big and clear, with today in your wallpaper's colour or in red. It works without Google.
-- **Full** (in the picture at the top): your events from every calendar ticked in Google Calendar. Browse months, and click a day or **+** to add an event to whichever calendar you choose.
+| | Simple (above) | Full (in the picture at the top) |
+|---|---|---|
+| This month's dates | Big and clear, filling the card | Yes |
+| Today in the wallpaper's colour or red | Yes | Yes |
+| Your events, and adding new ones | | Yes, from every calendar ticked in Google Calendar |
+| Browsing other months | | Yes, with ‹ › or the mouse wheel |
+| Google setup | Not needed | [Once](#connect-google-calendar-optional), for the events |
+
+Each style remembers its own size, so you can switch between them freely. In the full one, the list under the month follows what's on screen: upcoming events for this month, that month's events when you browse to another.
 
 ### Everywhere
 
