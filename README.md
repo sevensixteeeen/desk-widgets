@@ -1,5 +1,9 @@
 # Desk Widgets
 
+[![Latest version](https://img.shields.io/github/v/release/sevensixteeeen/desk-widgets?label=version&color=0078bf)](https://github.com/sevensixteeeen/desk-widgets/releases/latest)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-1c2340)
+[![MIT License](https://img.shields.io/badge/license-MIT-ff48b0)](LICENSE)
+
 Desktop widgets for Windows: an analog world clock, now playing with Spotify lyrics, weather, and Google Calendar, themed from your wallpaper.
 
 ![The clock with three cities, the turntable, the weather and the calendar](preview.png)
