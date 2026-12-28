@@ -490,7 +490,7 @@ gh secret set TAURI_SIGNING_PRIVATE_KEY -R sevensixteeeen/desk-widgets --body $k
 
 Don't run `npm run tauri dev` while the installed app is open, or you'll get two sets of widgets.
 
-**README images** (`preview.png`, `screenshots/`) are the browser preview with its sample data, not a real desktop: serve `src/` (`python -m http.server`), frame `index.html?w=clock&dial=…&zones=…&sky=…&wp=…` and `settings.html?wp=…` at their real sizes (design size × 0.78), and screenshot at 2× in headless Edge (`--force-device-scale-factor=2 --screenshot`). `?wp=` themes them from any image; the ones in `screenshots/themes.jpg` are generated gradients, not someone's artwork. `?pos=86` holds the sample song paused at 86 s (`api.js`), so a lyrics picture always shows the same line; without it the song plays on from 1:23 and the line depends on when the shot is taken.
+**README images** (`preview.png`, `screenshots/`) are the browser preview with its sample data, not a real desktop: serve `src/` (`python -m http.server`), frame `index.html?w=clock&dial=…&zones=…&sky=…&wp=…` and `settings.html?wp=…` at their real sizes (design size × 0.78), and screenshot at 2× in headless Edge (`--force-device-scale-factor=2 --screenshot`). `?wp=` themes them from any image; the ones in `screenshots/themes.jpg` are generated gradients, not someone's artwork. `?pos=86` holds the sample song paused at 86 s (`api.js`), so a lyrics picture always shows the same line; without it the song plays on from 1:23 and the line depends on when the shot is taken. The calendar, now-playing and weather pictures use the settings-in-the-address option (`calendarStyle=simple&calendarToday=red`, `nowPlayingStyle=card`, `nowPlayingLyrics=true`); a frame bigger than the widget's normal size shows it stretched.
 
 ---
 
@@ -672,6 +672,7 @@ Options if you want it lower:
 | 2026-11-04 | README: new pictures in the current design (the metal turntable, settings with Spotify lyrics) and one of the lyrics widget; `?pos=` holds the preview's sample song still |
 | 2026-12-28 | Simple calendar style (only this month's dates, no Google needed) and a choice of today's colour, both in Settings; any setting can go in the browser preview's address |
 | 2026-12-28 | v0.9.0: a simple calendar style, and a choice of today's colour |
+| 2026-12-28 | README: a section and a picture for each widget, tables for settings, controls, help and privacy, and pictures of the simple calendar, both now-playing styles and a stretched weather card |
 
 ## 20. Ideas for later
 

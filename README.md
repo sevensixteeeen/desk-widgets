@@ -261,3 +261,13 @@ npm install
 npm run tauri dev      # run in development
 npm run tauri build    # make an installer in src-tauri/target/release/bundle/
 ```
+
+## Credits
+
+- Weather and place search by [Open-Meteo](https://open-meteo.com) (CC BY 4.0), lyrics by [LRCLIB](https://lrclib.net).
+- Typeface: [Jost](https://github.com/indestructible-type/Jost), under the SIL Open Font License.
+- Built with [Tauri](https://tauri.app).
+
+## Licence
+
+[MIT](LICENSE). The pictures show the browser preview with sample data, on generated wallpapers.
