@@ -225,6 +225,23 @@ src-tauri/
   src/settings.rs      Saved settings (lock, hidden widgets, widgets that start hidden)
 ```
 
+### Try it in a browser
+
+The widgets are plain web pages, so you can work on them without Rust. Serve `src/` and open one: outside the app they show sample data.
+
+```
+cd src
+python -m http.server
+```
+
+| Address | Shows |
+|---|---|
+| `localhost:8000/?w=clock` | One widget: `clock`, `nowplaying`, `lyrics`, `weather` or `calendar` |
+| `localhost:8000/?w=calendar&calendarStyle=simple&weekStartsOn=0` | The same with any setting from `config.js` |
+| `localhost:8000/?w=clock&zones=Asia/Tokyo,Europe/London` | Extra clocks |
+| `localhost:8000/?w=weather&wp=picture.jpg` | Colours from a picture in `src/` |
+| `localhost:8000/settings.html` | The settings window |
+
 ### Build from source
 
 Only needed to change the code. To just use the app, see [Download](#download).
