@@ -475,6 +475,8 @@ cargo fmt              # (inside src-tauri) format Rust code
 6. GitHub renames the space in the file name to a dot (`Desk.Widgets_0.6.0_x64-setup.exe`), so release notes should say "the file ending in `x64-setup.exe`" rather than the exact name.
 7. The README's Download link always points to the newest release (`/releases/latest`), so it never needs editing.
 
+**Don't create or publish the release by hand while the build is running.** A release without `latest.json` becomes GitHub's "latest" and every installed copy's update check fails (this happened with v0.9.0). The build also leaves a published release alone and puts its files in a second draft with the same tag. If it happens: upload the draft's three files to the published release, with the links in `latest.json` fixed as below, and delete the draft.
+
 If the build fails, fix it, delete the tag (`git tag -d v0.6.0`, `git push origin :refs/tags/v0.6.0`) and the draft, and tag again.
 
 **Before publishing, fix the download link in the draft's `latest.json`:** tauri-action points it at GitHub's API address for the asset, which allows only 60 unauthenticated requests an hour per network. Download `latest.json` from the draft, change both `url`s to `https://github.com/sevensixteeeen/desk-widgets/releases/download/v<version>/Desk.Widgets_<version>_x64-setup.exe`, and `gh release upload v<version> latest.json --clobber`.

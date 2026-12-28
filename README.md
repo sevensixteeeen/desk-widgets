@@ -22,9 +22,15 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 **Works right away:** clock, now playing, lyrics and weather (type your city once). The **calendar** needs a one-time Google setup to show your events, described [below](#connect-google-calendar-optional); its simple style needs nothing.
 
-**Updates:** from 0.6.0 on, the app checks for new versions by itself and asks before installing one. Older versions need this one last manual install; your widgets keep their positions, sizes and clocks.
+### Updates
 
-**Uninstall:** Settings → Apps → Installed apps → Desk Widgets.
+The app looks for a new version a minute after it starts and then once a day. When there is one, it asks: **Install** closes the widgets for a few seconds, and they come back where they were; **Later** asks again the next day. Every update is signed, and the app refuses one without the right signature.
+
+To look right away: tray → **Check for updates…**. Versions before 0.6.0 can't update themselves and need one last manual install.
+
+### Uninstall
+
+Windows Settings → Apps → Installed apps → Desk Widgets.
 
 ## What's new
 
