@@ -109,6 +109,21 @@ Right-click the tray icon → **Settings…**. Changes apply right away, and the
 
 ![The settings window in a light theme and a dark theme: clock face, calendar style, today's colour, temperature, now-playing style and size](screenshots/settings.png)
 
+| Setting | Choices (default first) |
+|---|---|
+| **Clock face** | 24-hour sun, classic, numerals, rings, turning bezel, digital ring |
+| **Second hand** | On, off |
+| **Time** | 24-hour, 12-hour |
+| **Calendar style** | Full, simple |
+| **Today's colour** | Wallpaper, red |
+| **Week starts on** | Monday, Sunday |
+| **Temperature** | °C, °F |
+| **Now-playing style** | Turntable, card |
+| **Spotify lyrics** on now playing | Off, on |
+| **Size of all widgets** | 100%, from 70% to 130% |
+
+Only the widgets a change affects reload. **Reset to defaults** undoes everything in this window.
+
 ## Using it
 
 - **Move a widget:** drag it. Positions are remembered.
