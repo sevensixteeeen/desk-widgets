@@ -670,6 +670,7 @@ Options if you want it lower:
 | 2026-11-03 | v0.8.2: scroll the lyrics, tap a line to play from there |
 | 2026-11-04 | README: new pictures in the current design (the metal turntable, settings with Spotify lyrics) and one of the lyrics widget; `?pos=` holds the preview's sample song still |
 | 2026-12-28 | Simple calendar style (only this month's dates, no Google needed) and a choice of today's colour, both in Settings; any setting can go in the browser preview's address |
+| 2026-12-28 | v0.9.0: a simple calendar style, and a choice of today's colour |
 
 ## 20. Ideas for later
 
