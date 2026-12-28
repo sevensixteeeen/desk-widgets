@@ -26,6 +26,12 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 **Uninstall:** Settings → Apps → Installed apps → Desk Widgets.
 
+## What's new
+
+**0.9.0** adds a [simple calendar](#how-it-looks) that needs no Google setup, and lets you choose today's colour: your wallpaper's, or red. Both are in Settings → Calendar.
+
+Everything before that is on the [releases page](https://github.com/sevensixteeeen/desk-widgets/releases).
+
 ## Features
 
 - **Clock:** a dial for your time and any cities or countries you add, light by day and dark by night, with how far ahead or behind each one is. The default 24-hour face shades each city's real night, from sunset to sunrise, and shows its weather by day (sun, cloud, rain...) and tonight's moon, in its real phase, at night. Five other faces to choose from in Settings.
