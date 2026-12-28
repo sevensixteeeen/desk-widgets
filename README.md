@@ -8,6 +8,8 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 ![The clock with three cities, the turntable, the weather and the calendar](preview.png)
 
+**[Download](#download)** · [Features](#features) · [Using it](#using-it) · [Google Calendar](#connect-google-calendar-optional) · [Your data](#your-data) · [For developers](#for-developers)
+
 ## Download
 
 **[⬇ Download the latest version](https://github.com/sevensixteeeen/desk-widgets/releases/latest)**. Under **Assets**, pick the file ending in `x64-setup.exe` (about 4 MB).
