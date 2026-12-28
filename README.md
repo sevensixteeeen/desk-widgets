@@ -126,18 +126,30 @@ Only the widgets a change affects reload. **Reset to defaults** undoes everythin
 
 ## Using it
 
-- **Move a widget:** drag it. Positions are remembered.
-- **Resize a widget:** drag the round grip in its bottom-right corner (it appears when you point at the widget, and for a few seconds after you unlock) to set its width and height. Hold **Shift** while dragging, or hold **Ctrl** and scroll the mouse wheel over it, to make it bigger or smaller all over. Double-click the grip to go back to the default size. Locked widgets can't be resized: unlock with **Ctrl+Alt+L**.
-- **Lock them in place:** tray → **Lock widgets**, or **Ctrl+Alt+L** from anywhere.
-- **Hide a widget:** tray → **Show widgets** → untick it.
-- **Spotify lyrics:** tray → **Show widgets** → tick **Lyrics** for the lyrics widget, and/or Settings → Now playing → **Spotify lyrics** for the current line on the turntable. Only Spotify songs are looked up; LRCLIB sees the song's title, artist, album and length.
-- **Scroll the lyrics, or play from a line:** scroll with the mouse wheel or touchpad (or drag the lines while the widgets are locked); a few seconds after you stop, it goes back to the line being sung. Tap a line and Spotify jumps there, and starts playing if it was paused.
-- **Change settings:** tray → **Settings…**. Only the widgets a change affects reload; **Reset to defaults** undoes everything.
-- **Jump to a point in the song:** click or drag the arc around the record.
-- **Change the weather city:** click the city name and type a new one. If several places share the name, pick yours from the list, which shows each one's district, state and country.
-- **Add a clock for another country:** click **+** on the clock and type a city or country (e.g. Tokyo, Dubai, Japan). Point at a clock and click **×** to remove it.
-- **Update now:** tray → **Check for updates…**.
-- **Quit:** tray → **Quit widgets**.
+| To do this | Do this |
+|---|---|
+| **Move** a widget | Drag it |
+| **Resize** it | Drag the round grip in its bottom-right corner, which appears when you point at the widget |
+| **Scale** it evenly | Hold **Shift** while dragging the grip, or hold **Ctrl** and scroll over the widget |
+| Go back to the **default size** | Double-click the grip |
+| **Lock** or unlock all widgets | **Ctrl+Alt+L** from anywhere. Locked widgets can't be moved or resized |
+| **Add a clock** | Click **+** on the clock and type a city or country (Tokyo, Dubai, Japan) |
+| **Remove a clock** | Point at it and click **×** |
+| **Change the weather city** | Click its name and type a new one. If several places share the name, pick yours from the list |
+| **Jump to a point in the song** | Click or drag the arc around the record |
+| **Scroll the lyrics** | Mouse wheel or touchpad, or drag the lines while the widgets are locked |
+| **Play from a lyrics line** | Tap the line. Spotify starts playing if it was paused |
+
+**In the tray menu** (right-click the icon near the clock in the taskbar):
+
+| Menu item | What it does |
+|---|---|
+| **Show widgets** | Tick the widgets you want on the desktop. **Lyrics** starts unticked |
+| **Settings…** | Opens the [settings window](#settings) |
+| **Check for updates…** | Looks for a new version right away |
+| **Lock widgets** | The same as **Ctrl+Alt+L** |
+| **Open at login** | Starts the widgets with Windows |
+| **Quit widgets** | Closes them all |
 
 ## Connect Google Calendar (optional)
 
