@@ -49,6 +49,10 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 ![The turntable and the lyrics widget playing the same song, with the line being sung highlighted](screenshots/lyrics.jpg)
 
+**A simple calendar.** Just this month's dates, on a dark and a light wallpaper, with today in red or in the wallpaper's colour.
+
+![The simple calendar four times: dark and light, with today in red and in the wallpaper's colour](screenshots/calendar.jpg)
+
 **Settings.** Right-click the tray icon → **Settings…**. Changes apply right away, and the window follows your wallpaper too.
 
 ![The settings window in a light theme and a dark theme: clock face, calendar style, today's colour, temperature, now-playing style and size](screenshots/settings.png)
