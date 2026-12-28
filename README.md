@@ -51,7 +51,7 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 **Settings.** Right-click the tray icon → **Settings…**. Changes apply right away, and the window follows your wallpaper too.
 
-![The settings window in a light theme and a dark theme](screenshots/settings.png)
+![The settings window in a light theme and a dark theme: clock face, calendar style, today's colour, temperature, now-playing style and size](screenshots/settings.png)
 
 ## Using it
 
