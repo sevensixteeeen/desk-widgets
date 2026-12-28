@@ -575,7 +575,6 @@ Each person's calendar data goes directly between their PC and Google; nobody el
 - A settings change reloads the widgets it affects, so they redraw once (and the calendar asks Google again if it's one of them).
 - A bigger size in Settings can make widgets overlap; nothing moves them apart, so drag them.
 - Hidden widgets keep running in the background (their windows are hidden, not closed).
-- Widgets only scale evenly; you can't make one wider without making it taller.
 - When the wallpaper changes, each of the 4 widgets asks Rust separately, so Rust decodes it 4 times (about 16 ms each). Caching the result in Rust would make it once.
 - The installer is **unsigned**, so SmartScreen shows a warning on install. (The update signature is a different thing: it proves an update came from this repo, but Windows doesn't know about it.)
 - Versions before 0.6.0 can't update themselves; they need one last manual install.

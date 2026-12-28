@@ -200,6 +200,14 @@ These are the only things that go out:
 | Google Calendar | Your sign-in, and the events you read or add | Only if you connect it. It goes straight between your PC and Google |
 | GitHub | A request for the newest version | Once a day |
 
+## Known limits
+
+- **Windows only.** Now playing, the wallpaper colours and staying on the desktop all use Windows itself.
+- Windows says which app is playing, not which website, so anything playing in a browser is labelled YouTube.
+- The full calendar's list looks 45 days ahead. Browse to a later month to see its events.
+- Making a widget bigger moves the ones it covers out of the way, but they don't move back when it shrinks. The size setting for all widgets doesn't move anything.
+- Hidden widgets keep running in the background.
+
 ## For developers
 
 ### Project map
