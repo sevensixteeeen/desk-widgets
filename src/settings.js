@@ -17,6 +17,8 @@ const sections = [
     { key: "hour12", label: "Time", choices: [[false, "24-hour"], [true, "12-hour"]] },
   ]],
   ["Calendar", [
+    { key: "calendarStyle", label: "Style", choices: [["full", "Full"], ["simple", "Simple"]] },
+    { key: "calendarToday", label: "Today's colour", choices: [["wallpaper", "Wallpaper"], ["red", "Red"]] },
     { key: "weekStartsOn", label: "Week starts on", choices: [[1, "Monday"], [0, "Sunday"]] },
   ]],
   ["Weather", [

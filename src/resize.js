@@ -8,8 +8,11 @@ import { config } from "./config.js";
 import { widgetName, setScale, setStretch, getDesignSize, windowSize, makeRoom } from "./api.js";
 import { getSaved, setSaved } from "./store.js";
 
-const KEY = `size.${widgetName}`; // this widget's size on top of config.scale; 1 = default
-const STRETCH_KEY = `stretch.${widgetName}`; // [width, height] in full-size px added to its design size
+// The simple calendar is a different shape from the full one, so it keeps a size of its own:
+// a stretch made for one would squash the other.
+const sizeName = widgetName === "calendar" && config.calendarStyle === "simple" ? "calendar-simple" : widgetName;
+const KEY = `size.${sizeName}`; // this widget's size on top of config.scale; 1 = default
+const STRETCH_KEY = `stretch.${sizeName}`; // [width, height] in full-size px added to its design size
 const MIN = 0.6, MAX = 1.8;
 // How far below its design size each widget can be squeezed, as a share of that size. The clock and
 // the turntable have fixed geometry, so they only grow; the weather and calendar cards can give a little.

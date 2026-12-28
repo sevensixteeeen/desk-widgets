@@ -14,7 +14,7 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 **Needs:** 64-bit Windows 10 or 11. Nothing else to install.
 
-**Works right away:** clock, now playing, lyrics and weather (type your city once). The **calendar** needs a one-time Google setup, described [below](#connect-google-calendar-optional).
+**Works right away:** clock, now playing, lyrics and weather (type your city once). The **calendar** needs a one-time Google setup to show your events, described [below](#connect-google-calendar-optional); its simple style needs nothing.
 
 **Updates:** from 0.6.0 on, the app checks for new versions by itself and asks before installing one. Older versions need this one last manual install; your widgets keep their positions, sizes and clocks.
 
@@ -26,11 +26,11 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 - **Now playing:** a turntable for whatever is playing in Spotify, YouTube in Chrome, or any app that reports media to Windows. The record spins while music plays, the album cover is its centre label, and the tonearm moves inward as the song goes on. Shows whether it's playing from Spotify or YouTube, and the full song name. Play/pause/skip, and click or drag the arc around the record to jump anywhere in the song (in apps that let Windows control playback position). No Spotify login needed. Can also show the lyrics line being sung for Spotify songs (Settings → Now playing).
 - **Lyrics:** the words of the song playing on Spotify, following along line by line, from [LRCLIB](https://lrclib.net) (free, no account). Scroll with the mouse wheel or touchpad (or drag the lines while the widgets are locked) to look back or ahead; it follows the song again a few seconds after you stop. Tap a line to play the song from there. Starts hidden: turn it on from the tray.
 - **Weather:** current conditions and the next 6 hours, from [Open-Meteo](https://open-meteo.com) (no API key).
-- **Calendar:** month view (browse with ‹ › or the mouse wheel) with events from every calendar ticked in your Google Calendar. The list under it follows the month on screen: upcoming events for this month, that month's events when you browse to another. Click a day or **+** to add an event to whichever calendar you choose.
+- **Calendar:** month view (browse with ‹ › or the mouse wheel) with events from every calendar ticked in your Google Calendar. The list under it follows the month on screen: upcoming events for this month, that month's events when you browse to another. Click a day or **+** to add an event to whichever calendar you choose. Or pick the **simple** style in Settings: just this month's dates, big and clear, with today marked in your wallpaper's colour or in red. It works without Google.
 - **Themed from your wallpaper:** colours are pulled from your current wallpaper and update when you change it.
 - **Stays on the desktop:** behind your apps, and still visible after Win+D.
 - **Resizable:** set any widget's width and height, or make it bigger or smaller all over; each one remembers its size. A bigger card shows more: more hours and a few days of forecast, more events, bigger clocks and turntable.
-- **Settings window:** pick the clock face (with live previews), second hand, 12/24-hour time, the week's first day, °C/°F, the now-playing style and the size of every widget. Changes show up right away.
+- **Settings window:** pick the clock face (with live previews), second hand, 12/24-hour time, the calendar's style, today's colour and the week's first day, °C/°F, the now-playing style and the size of every widget. Changes show up right away.
 - **Updates itself:** checks for a new version once a day and asks before installing it. The widgets come back where they were.
 - **Tray menu:** Show widgets (hide the ones you don't want), Settings, Check for updates, Lock widgets (stops accidental dragging), Open at login, Quit.
 - **Ctrl+Alt+L** locks/unlocks the widgets from anywhere.
@@ -91,7 +91,7 @@ Everything stays on your PC. The Google client file and sign-in token live in `%
 
 ```
 src/                   Frontend (plain HTML/CSS/JS, no bundler)
-  config.js            Default settings: size, 12/24h, week start, °C/°F, clock face, now-playing style
+  config.js            Default settings: size, 12/24h, calendar style, week start, °C/°F, clock face, now-playing style
   settings.*           The settings window (tray → Settings…), saved on top of those defaults
   main.js              Picks the widget for each window; size, drag and lock
   resize.js            Resize grip (stretch, or Shift to scale) and Ctrl + wheel; remembers each widget's size

@@ -31,9 +31,10 @@ Everything important about how this project works, why it's built this way, and 
 - **Now playing** works with Spotify, YouTube in Chrome, or any app that reports media to Windows, with no login. It's drawn as a turntable: the record spins while playing, and the tonearm creeps inward as the song goes on. The real album cover is the record's label. It shows which app is playing (**Spotify** or **YouTube**), and the **full song name**: long names wrap and shrink to fit instead of being cut off.
 - **Seek:** click or drag the arc around the record to jump anywhere in the song (only in apps that let Windows move their playback position).
 - **Calendar** shows events from every calendar ticked in the Google Calendar sidebar (holidays, shared, work). Each event has a dot in its calendar's colour. The list under the grid follows the month on screen.
+- **Simple calendar** (Settings → Calendar → Style): only this month's dates, big and clear, with today in a filled square. It works without Google.
 - **Browse months** with ‹ ›, or the mouse wheel over the dates; **Today** jumps back.
 - **Add events** from the desktop: click a day or **+**, pick which calendar, and leave the time empty for an all-day event.
-- **Settings window** (tray → Settings…): clock face with live previews of all six, second hand, 12/24-hour time, week start, °C/°F, now-playing style and the size of every widget. Changes apply right away.
+- **Settings window** (tray → Settings…): clock face with live previews of all six, second hand, 12/24-hour time, calendar style, today's colour, week start, °C/°F, now-playing style and the size of every widget. Changes apply right away.
 - **Updates itself:** a minute after it starts, and once a day, it looks for a new version on GitHub and asks before installing it. The widgets close for a few seconds and come back where they were. Tray → **Check for updates…** looks right away.
 - **Tray menu:** Show widgets (tick/untick each one), Settings…, Check for updates…, Lock widgets, Open at login, Quit.
 - **Ctrl+Alt+L** locks/unlocks dragging from anywhere, with a brief "Locked"/"Unlocked" message.
@@ -171,7 +172,7 @@ Two kinds of size, both per widget:
 Each widget fills extra room itself, so nothing is saved for it: a `ResizeObserver` on the card runs a `fit()` (once per animation frame), which measures and lays out again. Measurements use `offsetWidth` / `clientWidth`, which come back in the page's own full-size px, the same units as the CSS (`getBoundingClientRect()` comes back zoomed).
 
 - **Weather:** one hourly column per 56 px of width (6 at the normal width, up to 24). In a taller card, a daily forecast (tomorrow onwards, up to 6 days) goes between the temperature and the hours: all the days are drawn, then removed from the end while the card overflows. Height still spare after that makes the bars taller (`--bar-range`, 28 px plus up to 60). The forecast is fetched for 7 days for this.
-- **Calendar:** the events list shows as many as fit (up to 20), found the same way, by removing rows while the card overflows. The gap still left above the list (its `margin-top: auto`) is shared out over the grid's six weeks (`--day-h`, 32 px up to 54). `config.upcomingEvents` no longer limits the list.
+- **Calendar:** the events list shows as many as fit (up to 20), found the same way, by removing rows while the card overflows. The gap still left above the list (its `margin-top: auto`) is shared out over the grid's six weeks (`--day-h`, 32 px up to 54). `config.upcomingEvents` no longer limits the list. The simple style is CSS only: seven by seven equal cells, with the text sized from the card (`cqw` / `cqh`), so a bigger card has bigger dates.
 - **Clock:** tries every number of columns and keeps the one that lets the dials grow most (a tall card stacks them, a wide one lines them up), then sets the grid's `zoom` to fill the card. The window's own size still comes from `gridSize()` with three to a row.
 - **Now playing, turntable:** the record, progress arc and arm sit in `.tt-deck`, still drawn for 332 × 190, and grow by `--deck` (to the card's height, as far as the width allows while leaving the song info its 114 px). The song info starts right of the deck and takes all the width left, and half the extra height goes to the title's `max-height`. Seeking still works, because `fractionAt()` measures the arc's on-screen box.
 - **Now playing, card design:** CSS only. The card is a size container (`container-type: size`) and the cover is `clamp(106px, 100cqh - 4px, 42cqw)` wide.
@@ -288,7 +289,13 @@ Two ways in, one function: the tray's **Lock widgets** item and the global short
   - `create_event` posts to the chosen calendar ID. IDs contain `@` and `#`, so the URL is built with `path_segments_mut()`, never by pasting text together.
   - All-day events use `{"date"}` with the end date set to the **next day** (Google treats the end date as exclusive). Timed events use `{"dateTime"}`.
   - The duration box says **All day** until a time is typed. The message line (saving, errors) only appears when needed, stays on one line, and shows the full text on hover.
-- **Size:** the calendar widget is 320×490 before scaling, tall enough that the add form and an error line always fit.
+- **Size:** the calendar widget is 320×490 before scaling (280×270 in the simple style), tall enough that the add form and an error line always fit.
+- **Two styles** (`calendarStyle`): `mountCalendar()` starts `mountFull()` (everything above) or `mountSimple()`. The simple one:
+  - shows only the current month: weekday initials and six weeks, weekends greyer, other months' days faint. No month buttons, because there's no month name to say where you are.
+  - never calls Google, so there's no sign-in message on it.
+  - uses plain text for the dates, not buttons, because `main.js` doesn't start a drag on a button and the dates cover the whole card.
+  - keeps its own size (`size.calendar-simple`, `stretch.calendar-simple`; `sizeName` in `resize.js`). With the full calendar's stretch, a card widened for events came out squashed.
+- **Today's colour** (`calendarToday`) sets `--today` and `--on-today` on the card, for both styles.
 - **Scope versioning:** the saved token records `scope_version`. When scopes change (v1 read-only → v2 read + add), the widget shows **Reconnect** instead of failing.
 - An expired or revoked sign-in (`invalid_grant`) deletes the token and asks you to connect again.
 - Event titles and calendar names are inserted as plain text (`textContent`, `new Option(name, id)`), never with `innerHTML`, so they can't inject HTML.
@@ -364,6 +371,8 @@ Two ways in, one function: the tray's **Lock widgets** item and the global short
 | `clockSeconds` | `true` | Second hand on the clocks |
 | `clockStyle` | `"sun"` | Clock face: `classic`, `numerals`, `rings`, `sun`, `bezel` or `digital` |
 | `weekStartsOn` | `1` | 0 = Sunday, 1 = Monday |
+| `calendarStyle` | `"full"` | or `"simple"`: only this month's dates, without Google Calendar |
+| `calendarToday` | `"wallpaper"` | Today's colour: the wallpaper's accent, or `"red"` |
 | `temperatureUnit` | `"celsius"` | or `"fahrenheit"` |
 | `upcomingEvents` | `3` | Not used since 0.7.0: the calendar lists as many events as fit its height |
 | `nowPlayingStyle` | `"turntable"` | or `"card"` for the original compact design (the window resizes itself to match) |
@@ -440,7 +449,7 @@ cargo fmt              # (inside src-tauri) format Rust code
 - **Frontend changes:** click a widget and press `Ctrl+R` to reload it.
 - **Rust changes:** rebuild automatically in dev mode.
 - **Dev tools:** right-click a widget → **Inspect** (dev mode only).
-- **Design in a normal browser:** serve `src/` with any static server and open `index.html?w=clock` (or `nowplaying`, `weather`, `calendar`). `api.js` fills in sample data. Add `&wp=image.jpg` to test the wallpaper theme with any image, and `&zones=Asia/Tokyo,Europe/London` to preview extra clocks.
+- **Design in a normal browser:** serve `src/` with any static server and open `index.html?w=clock` (or `nowplaying`, `weather`, `calendar`). `api.js` fills in sample data. Add `&wp=image.jpg` to test the wallpaper theme with any image, and `&zones=Asia/Tokyo,Europe/London` to preview extra clocks. Any setting from `config.js` can go in the address too: `index.html?w=calendar&calendarStyle=simple&weekStartsOn=0`.
 - **README screenshot (`preview.png`):** the four browser previews side by side in iframes at their real window sizes, on `#3a405c`, captured with headless Chrome at 2× (`--force-device-scale-factor=2`). Uses sample data, so no real events end up in it. Add `--force-prefers-reduced-motion` so the tonearm is already on the record when the shot is taken, and set a weather city in `localStorage` first. The clock shows three dials with `&zones=Europe/London,America/New_York&sky=clear,partly,clear` at 374×159 (its 3-clock size), with the calendar to its right; the whole shot is 660×558.
 
 **Prerequisites on a new PC:** Visual Studio Build Tools with **Desktop development with C++**, Rust (`rustup`), and Node.js LTS.
@@ -660,6 +669,7 @@ Options if you want it lower:
 | 2026-11-03 | Lyrics widget: scroll with the wheel, touchpad, or a drag while locked (back to following after 4 s); tap a line to play the song from there |
 | 2026-11-03 | v0.8.2: scroll the lyrics, tap a line to play from there |
 | 2026-11-04 | README: new pictures in the current design (the metal turntable, settings with Spotify lyrics) and one of the lyrics widget; `?pos=` holds the preview's sample song still |
+| 2026-12-28 | Simple calendar style (only this month's dates, no Google needed) and a choice of today's colour, both in Settings; any setting can go in the browser preview's address |
 
 ## 20. Ideas for later
 

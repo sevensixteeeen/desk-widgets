@@ -14,7 +14,7 @@ const widgets = {
   clock: { mount: mountClock, uses: ["clockStyle", "clockSeconds", "hour12"] }, // no size: it grows with the clocks you add
   nowplaying: { mount: mountNowPlaying, size: config.nowPlayingStyle === "card" ? [380, 150] : [380, 230], uses: ["nowPlayingStyle", "nowPlayingLyrics"] }, // fixed size
   weather: { mount: mountWeather, size: [380, 220], uses: ["temperatureUnit"] },
-  calendar: { mount: mountCalendar, size: [320, 490], uses: ["hour12", "weekStartsOn", "upcomingEvents"] },
+  calendar: { mount: mountCalendar, size: config.calendarStyle === "simple" ? [280, 270] : [320, 490], uses: ["calendarStyle", "calendarToday", "hour12", "weekStartsOn", "upcomingEvents"] },
   lyrics: { mount: mountLyrics, size: [360, 260], uses: [] },
 };
 const widget = widgets[widgetName];
@@ -32,7 +32,7 @@ await onEvent("store-changed", ({ key, value }) => key === "config" && reloadIfC
 // ---- Saved setup ----
 // Sizes, clocks and the weather city, read once before anything below asks for them.
 await loadStore();
-reloadIfChanged(getSaved("config"));
+if (inTauri) reloadIfChanged(getSaved("config")); // the browser preview's settings come from the address (config.js)
 
 // ---- Size ----
 // Widgets are designed at full size; `zoom` shrinks everything inside evenly,

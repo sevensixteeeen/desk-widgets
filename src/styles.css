@@ -465,6 +465,10 @@ button:focus-visible, input:focus-visible {
 .wx-pick .btn-quiet { height: 26px; }
 
 /* ---------- Calendar ---------- */
+/* Today's colour (Settings → Calendar), in both styles. */
+.card[data-widget="calendar"] { --today: var(--accent-a); --on-today: var(--paper-solid); }
+.card[data-widget="calendar"].today-red { --today: #e03131; --on-today: #fff; }
+
 .cal { display: flex; flex-direction: column; height: 100%; }
 /* Two lines: year + Today on top, month name + controls below. */
 .cal-head {
@@ -507,7 +511,7 @@ button:focus-visible, input:focus-visible {
 .cal-day:not(:disabled):hover span { background: var(--rule); }
 .cal-day.is-picked span { box-shadow: inset 0 0 0 2px var(--accent-b); }
 .cal-day.is-other { color: var(--muted); opacity: 0.45; }
-.cal-day.is-today span, .cal-day.is-today:hover span { background: var(--accent-a); color: var(--paper-solid); font-weight: 700; }
+.cal-day.is-today span, .cal-day.is-today:hover span { background: var(--today); color: var(--on-today); font-weight: 700; }
 .cal-day.has-event::after { content: ""; position: absolute; bottom: -1px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-b); }
 
 .cal-events { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 10px; display: flex; flex-direction: column; }
@@ -538,6 +542,19 @@ button:focus-visible, input:focus-visible {
 .cal-form-msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* one line; full text on hover */
 .cal-pick { align-items: center; }
 .cal-pick .cal-dot { flex: none; width: 9px; height: 9px; margin: 0 2px 0 4px; vertical-align: 0; }
+
+/* Simple style: seven columns by seven rows that fill the card. The text is sized from the card's own
+   size (container units), so a bigger card means bigger dates. */
+.card.is-simple { container-type: size; padding: 16px; }
+.cal-simple {
+  display: grid; grid-template: repeat(7, 1fr) / repeat(7, 1fr); place-items: center; height: 100%;
+  font-size: calc(min(100cqw, 100cqh) / 7 * 0.48); font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.cal-simple b { font-weight: 700; }
+.cal-simple span { display: grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 0.5em; }
+.cal-simple .is-weekend { color: var(--muted); font-weight: 500; }
+.cal-simple .is-other { color: var(--muted); font-weight: 500; opacity: 0.45; }
+.cal-simple .is-today { background: var(--today); color: var(--on-today); font-weight: 700; }
 
 /* ---------- Lyrics (widgets/lyrics.js) ---------- */
 .ly { display: flex; flex-direction: column; gap: 10px; height: 100%; }

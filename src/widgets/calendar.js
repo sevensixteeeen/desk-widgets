@@ -23,7 +23,59 @@ const parseStart = (e) => (e.allDay ? fromKey(e.start) : new Date(e.start));
 // Google's calendar colours arrive as "#a4bdfc"; anything else is ignored.
 const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c ?? "") ? c : "var(--accent-b)");
 
+// How many days of the month before come first in a month's grid.
+const daysBefore = (year, month) => (new Date(year, month, 1).getDay() - config.weekStartsOn + 7) % 7;
+
+// Weekday initials, rotated so the week starts on config.weekStartsOn
+const weekdayInitials = () => [...Array(7)].map((_, i) => {
+  const d = new Date(2024, 0, 7 + ((i + config.weekStartsOn) % 7)); // Jan 7 2024 was a Sunday
+  return d.toLocaleDateString(undefined, { weekday: "narrow" });
+});
+
+/** Two styles, picked by config.calendarStyle: "full" (events, other months, adding) and "simple" (just this month). */
 export function mountCalendar(root) {
+  root.classList.toggle("today-red", config.calendarToday === "red");
+  if (config.calendarStyle === "simple") mountSimple(root);
+  else mountFull(root);
+}
+
+// ---------- Simple style ----------
+
+// Only this month's dates, as large as the card allows. It never asks Google for anything. The dates
+// are plain text, not buttons, so you can drag the widget by any of them.
+function mountSimple(root) {
+  root.classList.add("is-simple");
+  let renderedDay = "";
+
+  function render() {
+    const today = new Date();
+    const year = today.getFullYear(), month = today.getMonth();
+    renderedDay = dayKey(today);
+
+    const days = [...Array(42)].map((_, i) => {
+      const d = new Date(year, month, 1 - daysBefore(year, month) + i);
+      const cls = d.getMonth() !== month ? "is-other"
+        : dayKey(d) === renderedDay ? "is-today"
+        : d.getDay() % 6 === 0 ? "is-weekend" // Sunday is 0, Saturday 6
+        : "";
+      return `<span class="${cls}">${d.getDate()}</span>`;
+    });
+
+    // Read out as today's date rather than 49 separate letters and numbers.
+    root.innerHTML = `
+      <div class="cal-simple" role="img" aria-label="${today.toLocaleDateString(undefined, { dateStyle: "full" })}">
+        ${weekdayInitials().map((day) => `<b>${day}</b>`).join("")}${days.join("")}
+      </div>`;
+  }
+
+  render();
+  // Checked every minute, so today (and the month) moves on after midnight or after the PC wakes up.
+  setInterval(() => dayKey(new Date()) !== renderedDay && render(), 60 * 1000);
+}
+
+// ---------- Full style ----------
+
+function mountFull(root) {
   root.innerHTML = `
     <div class="cal">
       <div class="cal-head">
@@ -65,7 +117,7 @@ export function mountCalendar(root) {
 
   // First and last day the 6-week grid shows for a month (it includes bits of the months around it).
   function gridRange(year, month) {
-    const offset = (new Date(year, month, 1).getDay() - config.weekStartsOn + 7) % 7;
+    const offset = daysBefore(year, month);
     return { start: new Date(year, month, 1 - offset), end: new Date(year, month, 1 - offset + 42) };
   }
 
@@ -81,13 +133,8 @@ export function mountCalendar(root) {
     todayButton.hidden = isCurrentMonth();
     const events = monthCache.get(monthKey(year, month)) ?? [];
 
-    // Weekday initials, rotated so the week starts on config.weekStartsOn
-    const dow = [...Array(7)].map((_, i) => {
-      const d = new Date(2024, 0, 7 + ((i + config.weekStartsOn) % 7)); // Jan 7 2024 was a Sunday
-      return `<div class="cal-dow">${d.toLocaleDateString(undefined, { weekday: "narrow" })}</div>`;
-    });
-
-    const offset = (firstOfMonth.getDay() - config.weekStartsOn + 7) % 7;
+    const dow = weekdayInitials().map((day) => `<div class="cal-dow">${day}</div>`);
+    const offset = daysBefore(year, month);
     const eventDays = new Set(events.map((e) => dayKey(parseStart(e))));
 
     // Each day is a real <button>: click it to add an event on that date.
