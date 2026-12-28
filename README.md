@@ -8,7 +8,7 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 ![The clock with three cities, the turntable, the weather and the calendar](preview.png)
 
-**[Download](#download)** · [Features](#features) · [Using it](#using-it) · [Google Calendar](#connect-google-calendar-optional) · [Your data](#your-data) · [For developers](#for-developers)
+**[Download](#download)** · [Features](#features) · [Settings](#settings) · [Using it](#using-it) · [Google Calendar](#connect-google-calendar-optional) · [Your data](#your-data) · [For developers](#for-developers)
 
 ## Download
 
@@ -28,7 +28,7 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 ## What's new
 
-**0.9.0** adds a [simple calendar](#how-it-looks) that needs no Google setup, and lets you choose today's colour: your wallpaper's, or red. Both are in Settings → Calendar.
+**0.9.0** adds a [simple calendar](#calendar) that needs no Google setup, and lets you choose today's colour: your wallpaper's, or red. Both are in Settings → Calendar.
 
 Everything before that is on the [releases page](https://github.com/sevensixteeeen/desk-widgets/releases).
 
@@ -36,52 +36,69 @@ Everything before that is on the [releases page](https://github.com/sevensixteee
 
 | Widget | Shows | Needs |
 |---|---|---|
-| **Clock** | Your time, plus any cities you add | Nothing. Internet to add a city, and for the weather on its dial |
-| **Now playing** | The song or video that's playing, with controls | An app that reports media to Windows, like Spotify or Chrome |
-| **Lyrics** | The words of the song, line by line | Spotify and internet. Starts hidden |
-| **Weather** | Now, the next hours, and the days ahead in a taller card | Internet and your city |
-| **Calendar** | This month, or your events too | Nothing for the simple style; a Google setup for events |
+| **[Clock](#clock)** | Your time, plus any cities you add | Nothing. Internet to add a city, and for the weather on its dial |
+| **[Now playing](#now-playing)** | The song or video that's playing, with controls | An app that reports media to Windows, like Spotify or Chrome |
+| **[Lyrics](#lyrics)** | The words of the song, line by line | Spotify and internet. Starts hidden |
+| **[Weather](#weather)** | Now, the next hours, and the days ahead in a taller card | Internet and your city |
+| **[Calendar](#calendar)** | This month, or your events too | Nothing for the simple style; a Google setup for events |
 
-- **Clock:** a dial for your time and any cities or countries you add, light by day and dark by night, with how far ahead or behind each one is. The default 24-hour face shades each city's real night, from sunset to sunrise, and shows its weather by day (sun, cloud, rain...) and tonight's moon, in its real phase, at night. Five other faces to choose from in Settings.
-- **Now playing:** a turntable for whatever is playing in Spotify, YouTube in Chrome, or any app that reports media to Windows. The record spins while music plays, the album cover is its centre label, and the tonearm moves inward as the song goes on. Shows whether it's playing from Spotify or YouTube, and the full song name. Play/pause/skip, and click or drag the arc around the record to jump anywhere in the song (in apps that let Windows control playback position). No Spotify login needed. Can also show the lyrics line being sung for Spotify songs (Settings → Now playing).
-- **Lyrics:** the words of the song playing on Spotify, following along line by line, from [LRCLIB](https://lrclib.net) (free, no account). Scroll with the mouse wheel or touchpad (or drag the lines while the widgets are locked) to look back or ahead; it follows the song again a few seconds after you stop. Tap a line to play the song from there. Starts hidden: turn it on from the tray.
-- **Weather:** current conditions and the next 6 hours, from [Open-Meteo](https://open-meteo.com) (no API key).
-- **Calendar:** month view (browse with ‹ › or the mouse wheel) with events from every calendar ticked in your Google Calendar. The list under it follows the month on screen: upcoming events for this month, that month's events when you browse to another. Click a day or **+** to add an event to whichever calendar you choose. Or pick the **simple** style in Settings: just this month's dates, big and clear, with today marked in your wallpaper's colour or in red. It works without Google.
-- **Themed from your wallpaper:** colours are pulled from your current wallpaper and update when you change it.
-- **Stays on the desktop:** behind your apps, and still visible after Win+D.
-- **Resizable:** set any widget's width and height, or make it bigger or smaller all over; each one remembers its size. A bigger card shows more: more hours and a few days of forecast, more events, bigger clocks and turntable.
-- **Settings window:** pick the clock face (with live previews), second hand, 12/24-hour time, the calendar's style, today's colour and the week's first day, °C/°F, the now-playing style and the size of every widget. Changes show up right away.
-- **Updates itself:** checks for a new version once a day and asks before installing it. The widgets come back where they were.
-- **Tray menu:** Show widgets (hide the ones you don't want), Settings, Check for updates, Lock widgets (stops accidental dragging), Open at login, Quit.
-- **Ctrl+Alt+L** locks/unlocks the widgets from anywhere.
+### Clock
 
-## How it looks
-
-**Six clock faces.** Pick one in Settings. Each dial is light by day and dark by night.
+A dial for your time and any cities or countries you add, light by day and dark by night, with how far ahead or behind each one is.
 
 ![The six clock faces: classic, numerals, rings, 24-hour sun, turning bezel and digital ring](screenshots/faces.png)
 
-**Colours from your wallpaper.** The same widgets on a light wallpaper and a dark one: the cards, text and accent colours all come from the picture behind them.
+- **Six faces**, picked in Settings.
+- **The 24-hour face** (the default) goes round once a day. It shades each city's real night, from sunset to sunrise, and shows its weather by day (sun, cloud, rain...) and tonight's moon, in its real phase, at night.
 
-![Clock and now playing themed from a light wallpaper (left) and a dark wallpaper (right)](screenshots/themes.jpg)
+### Now playing
 
-**Lyrics, following along.** The lyrics widget next to the turntable, playing the same song: the line being sung is bright, and the lines move up as the song goes on. Scroll to look back or ahead, and tap any line to play the song from there.
-
-![The turntable and the lyrics widget playing the same song, with the line being sung highlighted](screenshots/lyrics.jpg)
-
-**Turntable or card.** Two styles for now playing. The turntable here also shows the lyrics line being sung.
+Whatever is playing in Spotify, YouTube in Chrome, or any app that reports media to Windows. No Spotify login needed.
 
 ![Now playing as a turntable with a lyrics line, and as a compact card with a progress bar](screenshots/nowplaying.jpg)
 
-**More room, more to see.** The same weather card at its normal size and stretched: the bigger one adds the days ahead and more hours.
+- **Turntable:** the record spins while music plays, the album cover is its centre label, and the tonearm moves inward as the song goes on.
+- **Card:** a compact design with the cover and a progress bar.
+- **Controls:** play, pause, skip, and click or drag the arc (or the bar) to jump anywhere in the song, in apps that let Windows control the position.
+- **Lyrics line:** for Spotify songs, the line being sung can replace the app's name (Settings → Now playing).
+
+### Lyrics
+
+The words of the song playing on Spotify, from [LRCLIB](https://lrclib.net) (free, no account). It starts hidden: turn it on from the tray.
+
+![The turntable and the lyrics widget playing the same song, with the line being sung highlighted](screenshots/lyrics.jpg)
+
+- **Follows the song:** the line being sung is bright, and the lines move up as it goes on.
+- **Scroll** to look back or ahead. It follows the song again a few seconds after you stop.
+- **Tap a line** to play the song from there.
+
+### Weather
+
+Current conditions and the next hours, from [Open-Meteo](https://open-meteo.com) (no API key). Stretch the card and it adds the days ahead and more hours.
 
 ![The weather card at its normal size with six hours, and stretched with four days and eight hours](screenshots/weather.jpg)
 
-**A simple calendar.** Just this month's dates, on a dark and a light wallpaper, with today in red or in the wallpaper's colour.
+### Calendar
+
+Two styles, picked in Settings → Calendar.
 
 ![The simple calendar four times: dark and light, with today in red and in the wallpaper's colour](screenshots/calendar.jpg)
 
-**Settings.** Right-click the tray icon → **Settings…**. Changes apply right away, and the window follows your wallpaper too.
+- **Simple** (above): just this month's dates, big and clear, with today in your wallpaper's colour or in red. It works without Google.
+- **Full** (in the picture at the top): your events from every calendar ticked in Google Calendar. Browse months, and click a day or **+** to add an event to whichever calendar you choose.
+
+### Everywhere
+
+![Clock and now playing themed from a light wallpaper (left) and a dark wallpaper (right)](screenshots/themes.jpg)
+
+- **Themed from your wallpaper:** the cards, text and accent colours all come from the picture behind them, and update when you change it.
+- **Stays on the desktop:** behind your apps, and still visible after Win+D.
+- **Resizable:** set any widget's width and height, or make it bigger or smaller all over. Each one remembers its size, and a bigger card shows more.
+- **Updates itself:** checks once a day and asks before installing.
+
+## Settings
+
+Right-click the tray icon → **Settings…**. Changes apply right away, and the window follows your wallpaper too.
 
 ![The settings window in a light theme and a dark theme: clock face, calendar style, today's colour, temperature, now-playing style and size](screenshots/settings.png)
 
