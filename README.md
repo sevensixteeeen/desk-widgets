@@ -49,6 +49,10 @@ Desktop widgets for Windows: an analog world clock, now playing with Spotify lyr
 
 ![The turntable and the lyrics widget playing the same song, with the line being sung highlighted](screenshots/lyrics.jpg)
 
+**Turntable or card.** Two styles for now playing. The turntable here also shows the lyrics line being sung.
+
+![Now playing as a turntable with a lyrics line, and as a compact card with a progress bar](screenshots/nowplaying.jpg)
+
 **A simple calendar.** Just this month's dates, on a dark and a light wallpaper, with today in red or in the wallpaper's colour.
 
 ![The simple calendar four times: dark and light, with today in red and in the wallpaper's colour](screenshots/calendar.jpg)
